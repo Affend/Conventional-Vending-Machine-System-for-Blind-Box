@@ -1,0 +1,21 @@
+digraph fsm_dispense {
+  graph [fontname="Helvetica", rankdir=LR, nodesep=0.9, ranksep=1.3, pad=0.4,
+         label="FSM dispense_controller (4 state)", labelloc=t, fontsize=14];
+  node  [fontname="Helvetica", fontsize=11, shape=ellipse, style=filled, fillcolor="#EEF3FB", color="#1F3B73", width=1.8, height=0.8];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  rst [shape=point, width=0.15, fillcolor=black];
+  D_IDLE    [label="D_IDLE\nmotor_en = 0000", peripheries=2];
+  D_RUNNING [label="D_RUNNING\nmotor_en[item_id] = 1\ntimer motor berjalan"];
+  D_SUCCESS [label="D_SUCCESS\ndispense_done (pulsa)", fillcolor="#E8F5E9", color="#2E7D32"];
+  D_FAILURE [label="D_FAILURE\ndispense_fail (pulsa)", fillcolor="#FFEBEE", color="#C62828"];
+
+  rst -> D_IDLE [label="rst_n = 0"];
+  D_IDLE -> D_IDLE [label="else"];
+  D_IDLE -> D_RUNNING [label="fsm_dispense"];
+  D_RUNNING -> D_RUNNING [label="else"];
+  D_RUNNING -> D_SUCCESS [label="item_sensor = 1"];
+  D_RUNNING -> D_FAILURE [label="motor_timeout\n(MOTOR_TIMEOUT_MS)"];
+  D_SUCCESS -> D_IDLE [label="(1 siklus)", color="#2E7D32", fontcolor="#2E7D32"];
+  D_FAILURE -> D_IDLE [label="(1 siklus)", color="#C62828", fontcolor="#C62828"];
+}

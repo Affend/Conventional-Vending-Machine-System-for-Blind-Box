@@ -1,0 +1,42 @@
+digraph cara_kerja {
+  graph [fontname="Helvetica", rankdir=TB, nodesep=0.5, ranksep=0.45, pad=0.3,
+         label="Cara kerja vending machine blind box (sudut pandang pembeli)", labelloc=t, fontsize=14];
+  node  [fontname="Helvetica", fontsize=11, style="filled", fillcolor="#EEF3FB", color="#1F3B73"];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  start   [shape=ellipse, label="Mulai\n(mesin siap, LED ready)", fillcolor="#E8F5E9", color="#2E7D32"];
+  pilih   [shape=box, label="Pembeli menekan tombol\nbox 0 / 1 / 2 / 3"];
+  stok    [shape=diamond, label="Stok box\nterpilih ada?", fillcolor="#FFF8E1", color="#F9A825"];
+  habis   [shape=box, label="Stok habis\nLED error + buzzer", fillcolor="#FFEBEE", color="#C62828"];
+  koin    [shape=box, label="Masukkan koin\n5k / 10k / 20k\n(saldo tampil di balance_k)"];
+  saldo   [shape=diamond, label="Saldo ≥ 30k?", fillcolor="#FFF8E1", color="#F9A825"];
+  waktu   [shape=diamond, label="Waktu bayar\nhabis?", fillcolor="#FFF8E1", color="#F9A825"];
+  motor   [shape=box, label="Stok −1\nMotor box terpilih berputar\n(LED dispense)"];
+  sensor  [shape=diamond, label="Sensor mendeteksi\nbox jatuh sebelum\nbatas waktu motor?", fillcolor="#FFF8E1", color="#F9A825"];
+  sukses  [shape=box, label="SUKSES: box diambil\nKembalian = saldo − 30k\n(jika saldo > 30k)", fillcolor="#E8F5E9", color="#2E7D32"];
+  gagal   [shape=box, label="GAGAL: stok +1\nLED error + buzzer", fillcolor="#FFEBEE", color="#C62828"];
+  refund  [shape=box, label="REFUND\nseluruh saldo dikembalikan", fillcolor="#FFEBEE", color="#C62828"];
+  reset   [shape=box, label="Saldo direset ke 0"];
+  selesai [shape=ellipse, label="Kembali siap\n(transaksi berikutnya)", fillcolor="#E8F5E9", color="#2E7D32"];
+
+  start -> pilih -> stok;
+  stok  -> koin  [label="ya"];
+  stok  -> habis [label="tidak"];
+  habis -> refund;
+  koin  -> saldo;
+  saldo -> motor [label="ya"];
+  saldo -> waktu [label="tidak"];
+  waktu -> koin  [label="belum"];
+  waktu -> refund [label="ya (timeout)"];
+  motor -> sensor;
+  sensor -> sukses [label="ya"];
+  sensor -> gagal  [label="tidak"];
+  gagal -> refund;
+  sukses -> reset;
+  refund -> reset;
+  reset -> selesai;
+
+  { rank=same; stok; habis; }
+  { rank=same; saldo; waktu; }
+  { rank=same; sukses; gagal; }
+}

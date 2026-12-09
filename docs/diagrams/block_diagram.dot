@@ -1,0 +1,62 @@
+digraph block_diagram {
+  rankdir=LR;
+  graph [fontname="Helvetica", nodesep=0.6, ranksep=1.3, pad=0.4, forcelabels=true,
+         label="Block diagram vm_core", labelloc=t, fontsize=16];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", penwidth=1.5, width=2.2, height=0.9];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  // pin luar
+  node [shape=plaintext, style="", fontsize=11, width=0, height=0];
+  in_btn  [label="btn_item[3:0]"];
+  in_coin [label="coin_5k\ncoin_10k\ncoin_20k"];
+  in_sen  [label="item_sensor"];
+  out_pay [label="balance_k[5:0]\nchange_valid, change_amount_k[5:0]\nrefund_valid, refund_amount_k[5:0]"];
+  out_mot [label="motor_en[3:0]"];
+  out_led [label="led_ready, led_process,\nled_dispense, led_error,\nbuzzer"];
+
+  // modul
+  node [shape=box, style="rounded,filled", fontsize=12, width=2.2, height=0.9];
+  IH  [label="input_handler\n(debounce + sync)", fillcolor="#E3F2FD", color="#1565C0"];
+  PP  [label="payment_processor\n(saldo, kembalian, refund)", fillcolor="#E3F2FD", color="#1565C0"];
+  DL  [label="decision_logic\n(kombinasional, status)", fillcolor="#FFF8E1", color="#F9A825"];
+  FSM [label="fsm_controller\n(control path, FSM 6 state)\n+ register stok 4 x 4 bit", fillcolor="#FFEBEE", color="#C62828", penwidth=2.5];
+  DC  [label="dispense_controller\n(FSM 4 state)", fillcolor="#E3F2FD", color="#1565C0"];
+  OF  [label="output_feedback\n(kombinasional)", fillcolor="#F3E5F5", color="#6A1B9A"];
+
+  // legenda
+  legend [shape=plaintext, style="", label=<
+    <TABLE BORDER="1" COLOR="#999999" CELLBORDER="0" CELLSPACING="2" CELLPADDING="4">
+      <TR><TD COLSPAN="2"><B>Legenda</B></TD></TR>
+      <TR><TD><TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD WIDTH="45" HEIGHT="3" FIXEDSIZE="TRUE" BGCOLOR="#C62828"></TD></TR></TABLE></TD><TD ALIGN="LEFT">control path (perintah &amp; status)</TD></TR>
+      <TR><TD><TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD WIDTH="45" HEIGHT="3" FIXEDSIZE="TRUE" BGCOLOR="#1565C0"></TD></TR></TABLE></TD><TD ALIGN="LEFT">datapath (data / nilai)</TD></TR>
+      <TR><TD><FONT COLOR="#C62828" FACE="Courier New"><B>- - -&gt;</B></FONT></TD><TD ALIGN="LEFT">dispense_done juga dibaca payment_processor<BR ALIGN="LEFT"/>(lepas kembalian, lalu reset saldo)</TD></TR>
+    </TABLE>>];
+
+  // datapath (biru)
+  edge [color="#1565C0", fontcolor="#1565C0", penwidth=1.6];
+  in_btn  -> IH;
+  in_coin -> IH;
+  IH  -> PP  [headlabel="coin_5k_s\ncoin_10k_s\ncoin_20k_s", labeldistance=7, labelangle=-30];
+  IH  -> FSM [label="item_id[1:0]"];
+  IH  -> DC  [label="item_id[1:0]"];
+  PP  -> DL  [label="paid_ok[1:0]"];
+  FSM -> DL  [label="item_stock[3:0]"];
+  PP  -> out_pay;
+  in_sen -> DC;
+  DC  -> out_mot;
+  OF  -> out_led;
+
+  // control path (merah)
+  edge [color="#C62828", fontcolor="#C62828", penwidth=2.0];
+  IH  -> FSM [label="select_done"];
+  DL  -> FSM [label="stock_ok\nmoney_ok"];
+  FSM -> PP  [label="pay_enable\nfsm_refund"];
+  FSM -> DC  [label="fsm_dispense"];
+  DC  -> FSM [label="dispense_done\ndispense_fail"];
+  DC  -> PP  [xlabel="dispense_done ", style=dashed];
+  FSM -> OF  [label="fsm_state[2:0]"];
+
+  { rank=same; in_btn; in_coin; in_sen; }
+  { rank=same; PP; DC; }
+  { rank=same; out_pay; out_mot; out_led; legend; }
+}

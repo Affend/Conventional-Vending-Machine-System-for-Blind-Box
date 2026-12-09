@@ -1,0 +1,22 @@
+// Blackbox IC vm_core (dihasilkan sebagai tabel HTML agar pin rata)
+digraph blackbox_ic {
+  graph [fontname="Helvetica", pad=0.3, label="Blackbox IC vm_core", labelloc=t, fontsize=15];
+  node  [fontname="Helvetica", fontsize=12];
+  chip [shape=plaintext, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1F3B73">
+<TR><TD></TD><TD></TD><TD COLSPAN="3" BGCOLOR="#1F3B73"><FONT COLOR="white" POINT-SIZE="16"><B>vm_core</B></FONT></TD><TD></TD><TD></TD></TR>
+<TR><TD ALIGN="RIGHT">clk</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">clk</TD><TD ROWSPAN="11" BGCOLOR="#EEF3FB" WIDTH="110"><FONT POINT-SIZE="11" COLOR="#555555">FSM<BR/>Vending Machine<BR/>Blind Box<BR/><BR/>SKY130</FONT></TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">motor_en[3:0]</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>---/4---&gt;</B></FONT></TD><TD ALIGN="LEFT">motor_en</TD></TR>
+<TR><TD ALIGN="RIGHT">rst_n</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">rst_n</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">led_ready</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">led_ready</TD></TR>
+<TR><TD ALIGN="RIGHT">btn_item</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>---/4---&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">btn_item[3:0]</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">led_process</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">led_process</TD></TR>
+<TR><TD ALIGN="RIGHT">coin_5k</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">coin_5k</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">led_dispense</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">led_dispense</TD></TR>
+<TR><TD ALIGN="RIGHT">coin_10k</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">coin_10k</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">led_error</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">led_error</TD></TR>
+<TR><TD ALIGN="RIGHT">coin_20k</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">coin_20k</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">buzzer</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">buzzer</TD></TR>
+<TR><TD ALIGN="RIGHT">item_sensor</TD><TD><FONT COLOR="#2E7D32" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT" BGCOLOR="#EEF3FB" SIDES="L">item_sensor</TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">balance_k[5:0]</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>---/6---&gt;</B></FONT></TD><TD ALIGN="LEFT">balance_k</TD></TR>
+<TR><TD></TD><TD></TD><TD BGCOLOR="#EEF3FB" SIDES="L"></TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">change_valid</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">change_valid</TD></TR>
+<TR><TD></TD><TD></TD><TD BGCOLOR="#EEF3FB" SIDES="L"></TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">change_amount_k[5:0]</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>---/6---&gt;</B></FONT></TD><TD ALIGN="LEFT">change_amount_k</TD></TR>
+<TR><TD></TD><TD></TD><TD BGCOLOR="#EEF3FB" SIDES="L"></TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">refund_valid</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>--------&gt;</B></FONT></TD><TD ALIGN="LEFT">refund_valid</TD></TR>
+<TR><TD></TD><TD></TD><TD BGCOLOR="#EEF3FB" SIDES="L"></TD><TD ALIGN="RIGHT" BGCOLOR="#EEF3FB" SIDES="R">refund_amount_k[5:0]</TD><TD><FONT COLOR="#C62828" FACE="Courier New"><B>---/6---&gt;</B></FONT></TD><TD ALIGN="LEFT">refund_amount_k</TD></TR>
+<TR><TD></TD><TD></TD><TD COLSPAN="3" BGCOLOR="#1F3B73" HEIGHT="4"></TD><TD></TD><TD></TD></TR>
+<TR><TD COLSPAN="7" HEIGHT="14"></TD></TR>
+<TR><TD COLSPAN="7"><FONT POINT-SIZE="11"><FONT COLOR="#2E7D32"><FONT FACE="Courier New"><B>--&gt;</B></FONT> input</FONT>   <FONT COLOR="#C62828"><FONT FACE="Courier New"><B>--&gt;</B></FONT> output</FONT>   /n = lebar bit (tanpa tanda = 1 bit)<BR/>7 port input = 10 pin, 11 port output = 29 pin, total 39 pin sinyal (belum termasuk VDD/VSS)</FONT></TD></TR>
+</TABLE>>];
+}
